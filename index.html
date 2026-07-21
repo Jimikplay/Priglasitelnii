@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Бектемір & Диана — Үйлену тойы</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f8f4ed;
+            --bg-warm: #f3ece0;
+            --text: #3d2b1f;
+            --text-light: #7a6655;
+            --gold: #b8954e;
+            --gold-light: #d4b06a;
+            --gold-dark: #8a6d3b;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Caveat', cursive;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.8;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Top / Bottom decorative frames */
+        .top-frame,
+        .bottom-frame {
+            position: fixed;
+            left: 0;
+            width: 100%;
+            height: auto;
+            z-index: 2000;
+            pointer-events: none;
+            display: block;
+        }
+
+        .top-frame {
+            top: -105px;
+        }
+
+        .bottom-frame {
+            bottom: -118px;
+        }
+        
+        /* Sakura canvas */
+        #sakura-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .animate {
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards;
+        }
+
+        .delay-1 { animation-delay: 0.3s; }
+        .delay-2 { animation-delay: 0.6s; }
+        .delay-3 { animation-delay: 0.9s; }
+        .delay-4 { animation-delay: 1.2s; }
+        .delay-5 { animation-delay: 1.5s; }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 480px;
+            width: 100%;
+        }
+
+        .hero-subtitle {
+            font-family: 'Caveat', cursive;
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: var(--gold-dark);
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .hero-monogram {
+            width: min(85vw, 360px);
+            height: auto;
+            margin: 0 auto 1.5rem;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .hero-monogram img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .hero-names {
+            font-family: 'Caveat', cursive;
+            font-weight: 400;
+            font-size: clamp(2.2rem, 7vw, 4rem);
+            color: var(--gold-dark);
+            line-height: 1.1;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .hero-ampersand {
+            font-family: 'Caveat', cursive;
+            font-size: clamp(2.2rem, 6vw, 3.5rem);
+            color: var(--gold);
+            margin: 0.3rem 0;
+        }
+
+        .hero-divider {
+            width: 80px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            margin: 1.5rem auto;
+        }
+
+        .hero-names-wrap {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-top: 1.5rem;
+    }
+
+    .hero-photo-bg {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: min(80vw, 235px);
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+        border-radius: 65px;
+        opacity: 0.45;
+        z-index: 0;
+        pointer-events: none;
+    }
+
+    .hero-names,
+    .hero-ampersand {
+        position: relative;
+        z-index: 1;
+    }
+
+        .hero-date {
+            font-family: 'Caveat', cursive;
+            font-weight: 500;
+            font-size: clamp(0.85rem, 2.2vw, 1.1rem);
+            color: var(--text-light);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .hero-venue {
+            font-family: 'Caveat', cursive;
+            font-weight: 400;
+            font-size: 1rem;
+            color: var(--gold-dark);
+            margin-top: 0.6rem;
+            letter-spacing: 2px;
+        }
+
+        .scroll-hint {
+            position: absolute;
+            bottom: 2rem;
+            z-index: 2;
+            animation: float 2s ease-in-out infinite;
+        }
+
+        .scroll-hint svg {
+            width: 26px;
+            height: 26px;
+            stroke: var(--gold);
+        }
+
+        /* Sections */
+        section {
+            padding: 4rem 0.4rem;
+            max-width: 640px;
+            margin: 0 auto;
+            text-align: left;
+            position: relative;
+            z-index: 2;
+        }
+
+        .section-title {
+            font-family: 'Caveat', cursive;
+            font-weight: 400;
+            font-size: clamp(1.85rem, 4.5vw, 2.65rem);
+            color: var(--gold-dark);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 1.2rem;
+            text-align: center;
+        }
+
+        .divider {
+            width: 60px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            margin: 1.2rem auto;
+        }
+
+        .invitation-text {
+            font-family: 'Caveat', cursive;
+            font-weight: 400;
+            font-size: 1.35rem;
+            color: var(--text-light);
+            max-width: 500px;
+            margin: 0 auto;
+            line-height: 1.9;
+        }
+
+        .invitation-text p {
+            margin-bottom: 1.2rem;
+        }
+
+        /* Info Cards */
+        .info-grid {
+            display: grid;
+            gap: 1.2rem;
+            margin-top: 2.5rem;
+        }
+
+        .info-card {
+            background: rgba(255, 255, 255, 0.92);
+            border-radius: 14px;
+            padding: 2rem 1.5rem;
+            box-shadow: 0 4px 20px rgba(61, 43, 31, 0.05);
+            border: 1px solid rgba(184, 149, 78, 0.12);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            backdrop-filter: blur(4px);
+        }
+
+        .info-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 28px rgba(61, 43, 31, 0.1);
+        }
+
+        .info-card-icon {
+            font-size: 1.85rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .info-card-label {
+            font-family: 'Caveat', cursive;
+            font-size: 1.25rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--gold-dark);
+            margin-bottom: 0.3rem;
+        }
+
+        .info-card-value {
+            font-family: 'Caveat', cursive;
+            font-weight: 500;
+            font-size: 1.45rem;
+            color: var(--text);
+            letter-spacing: 1px;
+        }
+
+        .info-card-sub {
+            font-family: 'Caveat', cursive;
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--text-light);
+            margin-top: 0.2rem;
+        }
+
+        /* Map */
+        .map-container {
+            margin-top: 2rem;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(61, 43, 31, 0.08);
+            border: 1px solid rgba(184, 149, 78, 0.12);
+        }
+
+        .map-container img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .map-link {
+            display: inline-block;
+            margin-top: 1rem;
+            color: var(--gold-dark);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.45rem;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.3s;
+            font-family: 'Caveat', cursive;
+        }
+
+        .map-link:hover {
+            border-bottom-color: var(--gold-dark);
+        }
+
+        /* RSVP Form */
+        .rsvp-section {
+            background: linear-gradient(180deg, transparent 0%, rgba(243, 236, 224, 0.6) 100%);
+        }
+
+        .rsvp-form {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 18px;
+            padding: 2.2rem 1.8rem;
+            box-shadow: 0 4px 28px rgba(61, 43, 31, 0.06);
+            max-width: 440px;
+            margin: 1.5rem auto 0;
+            text-align: left;
+            border: 1px solid rgba(184, 149, 78, 0.1);
+            backdrop-filter: blur(4px);
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-family: 'Caveat', cursive;
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--text);
+            margin-bottom: 0.4rem;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1.5px solid #e8dfd0;
+            border-radius: 10px;
+            font-family: 'Caveat', cursive;
+            font-size: 1.25rem;
+            color: var(--text);
+            background: var(--bg);
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(184, 149, 78, 0.1);
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+        }
+
+        .radio-option {
+            flex: 1;
+            min-width: 120px;
+        }
+
+        .radio-option input {
+            display: none;
+        }
+
+        .radio-option label {
+            display: block;
+            padding: 0.7rem 0.6rem;
+            border: 1.5px solid #e8dfd0;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 400;
+            font-size: 1.1rem;
+            margin-bottom: 0;
+            background: var(--bg);
+            font-family: 'Caveat', cursive;
+        }
+
+        .radio-option input:checked + label {
+            border-color: var(--gold);
+            background: rgba(184, 149, 78, 0.08);
+            color: var(--gold-dark);
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 0.9rem;
+            background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+            color: var(--white);
+            border: none;
+            border-radius: 10px;
+            font-family: 'Caveat', cursive;
+            font-size: 1.25rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.3s;
+            letter-spacing: 1px;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 18px rgba(184, 149, 78, 0.25);
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .form-success {
+            display: none;
+            text-align: center;
+            padding: 1.5rem;
+        }
+
+        .form-success.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .form-success-icon {
+            font-size: 2.75rem;
+            margin-bottom: 0.8rem;
+        }
+
+        /* Footer */
+        .footer {
+            padding: 3.5rem 1.2rem 2.5rem;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .footer-label {
+            font-family: 'Caveat', cursive;
+            font-size: clamp(2.25rem, 5vw, 3.05rem);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: var(--text-light);
+            margin-bottom: 0.4rem;
+        }
+
+        .footer-names {
+            font-family: 'Caveat', cursive;
+            font-size: clamp(1.75rem, 4vw, 2.45rem);
+            color: var(--gold-dark);
+            letter-spacing: 2px;
+        }
+
+        .footer-heart {
+            color: var(--gold);
+            font-size: 1.35rem;
+            margin: 0 0.2rem;
+        }
+
+        .footer-year {
+            font-family: 'Caveat', cursive;
+            color: var(--text-light);
+            font-size: 1.1rem;
+            margin-top: 1.2rem;
+            letter-spacing: 2px;
+        }
+
+        .info-card-label {
+        font-family: 'Caveat', cursive;
+        font-size: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        color: var(--gold-dark);
+        margin-bottom: 0.3rem;
+        text-align: center;
+            width: 100%;
+        }
+
+        .calendar-photo {
+            display: block;
+            margin: 1rem auto 0;
+            width: 100%;
+            max-width: 280px;
+            height: auto;
+            border-radius: 38px;
+        }
+        /* Responsive */
+        @media (max-width: 480px) {
+            .hero {
+                padding: 1.5rem 0.8rem;
+            }
+            .hero-monogram {
+                width: min(80vw, 300px);
+            }
+            section {
+                padding: 3rem 1rem;
+            }
+            .info-card {
+                padding: 1.6rem 1rem;
+            }
+            .rsvp-form {
+                padding: 1.6rem 1rem;
+            }
+        }
+        .invitation-card {
+            background: rgba(184, 149, 78, 0.1);
+            border-radius: 28px;
+            padding: 2rem 1.5rem;
+            text-align: center;
+        }
+        .countdown-section {
+    padding: 2rem 1.2rem;
+}
+
+.countdown-photo-wrap {
+    width: 375px;
+    margin-left: -30px;
+    margin-right: auto;
+    display: block;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(61, 43, 31, 0.15);
+}
+
+.countdown-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.countdown-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(61, 43, 31, 0.45);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+}
+.emphasis-text {
+    font-size: 1.25em;
+}
+.countdown-label {
+    font-family: 'Caveat', cursive;
+    color: #fff;
+    font-size: 1.25rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+}
+
+.countdown-timer {
+    display: flex;
+    gap: 1rem;
+}
+
+.countdown-unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 14px;
+    padding: 0.8rem 0.6rem;
+    min-width: 62px;
+}
+
+.countdown-number {
+    font-family: 'Caveat', cursive;
+    font-weight: 600;
+    font-size: 2.05rem;
+    color: #fff;
+    line-height: 1;
+}
+
+.countdown-word {
+    font-family: 'Caveat', cursive;
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.85);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 0.3rem;
+}
+
+    @media (max-width: 380px) {
+        .countdown-timer {
+            gap: 0.5rem;
+        }
+        .countdown-unit {
+            min-width: 52px;
+            padding: 0.6rem 0.4rem;
+        }
+        .countdown-number {
+            font-size: 1.65rem;
+        }
+    }
+    .music-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(61, 43, 31, 0.25);
+    z-index: 3000;
+    color: #fff;
+    transition: transform 0.2s;
+}
+
+.music-btn:active {
+    transform: scale(0.92);
+}
+
+.music-btn svg {
+    width: 22px;
+    height: 22px;
+}
+    </style>
+</head>
+<body>
+
+    <!-- Sakura Canvas -->
+    <canvas id="sakura-canvas"></canvas>
+    <img src="top-frame.png" alt="" class="top-frame">
+    <img src="bottom-frame.png" alt="" class="bottom-frame">
+
+    <!-- Hero -->
+    <header class="hero">
+        <div class="hero-content">
+            <p class="hero-subtitle animate">Үйлену тойға шақыру</p>
+            <div class="hero-monogram animate delay-1">
+                <img src="couple-round.png" alt="Бектемір & Диана">
+            </div>
+            </div>
+                <div class="hero-names-wrap">
+                <img src="1.png" alt="" class="hero-photo-bg">
+                <h1 class="hero-names animate delay-2">Бектемір</h1>
+                <div class="hero-ampersand animate delay-3">&</div>
+                <h1 class="hero-names animate delay-4">Диана</h1>
+            </div>
+            <div class="hero-divider animate delay-4"></div>
+            <p class="hero-date animate delay-5">26 Қыркүйек 2026</p>
+        </div>
+        <!-- Invitation -->
+    <section>
+        <h2 class="section-title animate">ҚҰРМЕТТІ ҚОНАҚТАР!</h2>
+        <div class="divider animate"></div>
+        <div class="invitation-card animate">
+            <div class="invitation-text">
+    <p>Сіздерді <strong> ұлымыз Бектемір мен келініміз Диананың</strong> үйлену тойына арналған салтанатты ақ дастарханымыздың қадірлі қонағы болуға шақырамыз.<br>
+Бұл - екі жастың өміріндегі ең айтулы күндердің бірі.<br>
+Осы қуанышты сәттің куәсі болып, ақ тілектеріңізді арнап, ортақ қуанышымызды бірге бөлісіп, ақ баталарыңызды берсеңіздер, біз үшін үлкен мәртебе болмақ.<br>
+Тойымыз - тойға ұлассын!</p>
+<p>Ізгі ниетпен,<br>
+<strong>Ата-анасы - Бекберген-Лэйла</strong></p> 
+        </div>
+    </div>
+    </section>
+    </header>
+
+    <!-- Info -->
+    <section style="padding-top: 0;">
+        <div class="info-grid">
+            <div class="info-card-label">Үйлену той уақыты</div>
+                <img src="26.png" alt="26 Қыркүйек 2026" class="calendar-photo">
+            <div class="info-card animate delay-1">
+                <div class="info-card-icon">📍 Мекенжай</div>
+                <div class="info-card-value">Астана қаласы, Алмалы тұйығы 9</div>
+                <div class="info-card-sub">"Alem Plaza" рестораны</div>
+            </div>
+            <div class="info-card animate delay-2">
+                <div class="info-card-icon">⏰ Уақыты</div>
+                <div class="info-card-value">17:00</div>
+                <div class="info-card-sub"></div>
+            </div>
+        </div>
+
+        <div class="animate" style="margin-top: 2.5rem;">
+            <div class="map-container">
+                <img src="map.png" alt="Карта" class="map-image">
+            </div>
+            <a href="https://2gis.kz/astana/geo/70000001115620979/71.503141,51.139328," target="_blank" class="map-link">2GIS-те ашу →</a>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer class="footer">
+        <p class="footer-label animate">Той иелері</p>
+        <p class="footer-names animate delay-1">Бекберген <span class="footer-heart">-</span> Лэйла</p>
+    </footer>
+    <!-- RSVP -->
+    <section class="rsvp-section">
+        <h2 class="section-title animate">Тойға келесіз бе?</h2>
+        <p class="animate" style="color: var(--text-light); margin-bottom: 0.5rem; font-size: 1.25rem;">Өтініш, төмендегі форманы толтырыңыз</p>
+
+        <div class="rsvp-form animate delay-1">
+            <form id="rsvpForm" action="https://script.google.com/macros/s/AKfycbylC11HZuYW1x7xdmSHEt-fUnThnhxcEucZrWb1FbmB4J3Y9WQ4tg-Ai8jjt5rZyTPdqg/exec" method="POST">
+                <div class="form-group">
+                    <label for="name">Аты-жөніңіз</label>
+                    <input type="text" id="name" name="name" required placeholder="Аты-жөніңізді жазыңыз">
+                </div>
+
+                <div class="form-group">
+                    <label>Жауабыңыз</label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="yes" name="attendance" value="Иә, келемін" required>
+                            <label for="yes">Иә, келемін</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="yes-plus" name="attendance" value="Иә, жұбайыммен бірге">
+                            <label for="yes-plus">Жұбайыммен бірге</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="no" name="attendance" value="Өкінішке орай, келе алмаймын">
+                            <label for="no">Келе алмаймын</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="guests">Қонақтар саны</label>
+                    <select id="guests" name="guests">
+                        <option value="1">1 адам</option>
+                        <option value="2">2 адам</option>
+                        <option value="3">3 адам</option>
+                        <option value="4">4 адам</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-submit" id="submitBtn">Жіберу</button>
+            </form>
+
+            <div class="form-success" id="formSuccess">
+                <div class="form-success-icon">💌</div>
+                <h3 style="font-family: 'Caveat', cursive; font-size: 1.85rem; color: var(--gold-dark); margin-bottom: 0.4rem;">Рахмет!</h3>
+                <p style="color: var(--text-light);">Сіздің жауабыңыз қабылданды.</p>
+            </div>
+        </div>
+        <!-- Countdown -->
+    <section class="countdown-section">
+    <div class="countdown-photo-wrap animate">
+        <img src="2.jpg" alt="" class="countdown-photo">
+        <div class="countdown-overlay">
+            <p class="countdown-label">Тойға дейін қалды</p>
+            <div class="countdown-timer" id="countdownTimer">
+                <div class="countdown-unit">
+                    <span class="countdown-number" id="cd-days">00</span>
+                    <span class="countdown-word">күн</span>
+                </div>
+                <div class="countdown-unit">
+                    <span class="countdown-number" id="cd-hours">00</span>
+                    <span class="countdown-word">сағат</span>
+                </div>
+                <div class="countdown-unit">
+                    <span class="countdown-number" id="cd-minutes">00</span>
+                    <span class="countdown-word">минут</span>
+                </div>
+                <div class="countdown-unit">
+                    <span class="countdown-number" id="cd-seconds">00</span>
+                    <span class="countdown-word">секунд</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    </section>
+    <audio id="bgMusic" src="1.mp3" loop></audio>
+        <button id="musicToggle" class="music-btn" aria-label="Музыка">
+        <svg id="musicIconOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+            <path d="M9 18V5l12-2v13"></path>
+            <circle cx="6" cy="18" r="3"></circle>
+            <circle cx="18" cy="16" r="3"></circle>
+        </svg>
+        <svg id="musicIconOff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18V5l12-2v13"></path>
+            <circle cx="6" cy="18" r="3"></circle>
+            <circle cx="18" cy="16" r="3"></circle>
+            <line x1="2" y1="2" x2="22" y2="22"></line>
+        </svg>
+    </button>
+    <script>
+        // ===== Scroll Animation Observer =====
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.animate').forEach(el => {
+            observer.observe(el);
+        });
+
+        // ===== Form Handling =====
+        // ===== Form Handling =====
+const form = document.getElementById('rsvpForm');
+const submitBtn = document.getElementById('submitBtn');
+const formSuccess = document.getElementById('formSuccess');
+
+form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Жіберілуде...';
+
+    const formData = new FormData(form);
+    const params = new URLSearchParams();
+    for (const pair of formData.entries()) {
+        params.append(pair[0], pair[1]);
+    }
+
+    try {
+        await fetch(form.action, {
+            method: 'POST',
+            mode: 'no-cors',
+            body: params
+        });
+
+        form.style.display = 'none';
+        formSuccess.classList.add('show');
+    } catch (err) {
+        form.style.display = 'none';
+        formSuccess.classList.add('show');
+    }
+});
+
+        // ===== Sakura Petals Animation =====
+        (function() {
+            const canvas = document.getElementById('sakura-canvas');
+            const ctx = canvas.getContext('2d');
+            let width, height;
+            const petals = [];
+            const PETAL_COUNT = 80;
+
+            function resize() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            }
+
+            window.addEventListener('resize', resize);
+            resize();
+
+            // Petal colors (soft pink tones)
+            const colors = [
+                'rgba(255, 183, 197, 0.7)',
+                'rgba(255, 192, 203, 0.6)',
+                'rgba(255, 218, 224, 0.65)',
+                'rgba(255, 160, 180, 0.5)',
+                'rgba(255, 200, 210, 0.55)'
+            ];
+
+            class Petal {
+                constructor() {
+                    this.reset();
+                    // Start at random positions but bias toward top-left
+                    this.x = Math.random() * width * 0.6 - 50;
+                    this.y = Math.random() * height * 0.3 - 50;
+                }
+
+                reset() {
+                    this.x = Math.random() * width * 0.5 - 100;
+                    this.y = -30 - Math.random() * 50;
+                    this.size = 4 + Math.random() * 8;
+                    this.speedY = 0.5 + Math.random() * 1.2;
+                    this.speedX = 0.3 + Math.random() * 1.0;
+                    this.rotation = Math.random() * Math.PI * 2;
+                    this.rotationSpeed = (Math.random() - 0.5) * 0.03;
+                    this.sway = Math.random() * 0.02;
+                    this.swayOffset = Math.random() * Math.PI * 2;
+                    this.color = colors[Math.floor(Math.random() * colors.length)];
+                    this.opacity = 0.4 + Math.random() * 0.4;
+                }
+
+                update() {
+                    this.y += this.speedY;
+                    this.x += this.speedX + Math.sin(this.y * this.sway + this.swayOffset) * 0.5;
+                    this.rotation += this.rotationSpeed;
+
+                    // Reset if out of bounds (bottom-right)
+                    if (this.y > height + 30 || this.x > width + 30) {
+                        this.reset();
+                    }
+                }
+
+                draw() {
+                    ctx.save();
+                    ctx.translate(this.x, this.y);
+                    ctx.rotate(this.rotation);
+                    ctx.globalAlpha = this.opacity;
+                    ctx.fillStyle = this.color;
+
+                    // Draw a simple petal shape
+                    ctx.beginPath();
+                    ctx.moveTo(0, -this.size);
+                    ctx.bezierCurveTo(
+                        this.size * 0.6, -this.size * 0.3,
+                        this.size * 0.6, this.size * 0.3,
+                        0, this.size
+                    );
+                    ctx.bezierCurveTo(
+                        -this.size * 0.6, this.size * 0.3,
+                        -this.size * 0.6, -this.size * 0.3,
+                        0, -this.size
+                    );
+                    ctx.fill();
+
+                    // Petal vein
+                    ctx.strokeStyle = 'rgba(255, 150, 170, 0.3)';
+                    ctx.lineWidth = 0.5;
+                    ctx.beginPath();
+                    ctx.moveTo(0, -this.size * 0.7);
+                    ctx.lineTo(0, this.size * 0.7);
+                    ctx.stroke();
+
+                    ctx.restore();
+                }
+            }
+
+            // Initialize petals
+            for (let i = 0; i < PETAL_COUNT; i++) {
+                const p = new Petal();
+                // Scatter initially across the screen
+                p.x = Math.random() * width;
+                p.y = Math.random() * height;
+                petals.push(p);
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+                petals.forEach(p => {
+                    p.update();
+                    p.draw();
+                });
+                requestAnimationFrame(animate);
+            }
+
+            animate();
+        })();
+        // ===== Countdown Timer =====
+        (function() {
+        const weddingDate = new Date('2026-09-26T19:30:00+05:00').getTime();
+        function updateCountdown() {
+        const now = new Date().getTime();
+        const diff = weddingDate - now;
+
+        if (diff <= 0) {
+            document.getElementById('cd-days').textContent = '00';
+            document.getElementById('cd-hours').textContent = '00';
+            document.getElementById('cd-minutes').textContent = '00';
+            document.getElementById('cd-seconds').textContent = '00';
+            return;
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+        document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+        document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+        document.getElementById('cd-minutes').textContent = String(minutes).padStart(2, '0');
+        document.getElementById('cd-seconds').textContent = String(seconds).padStart(2, '0');
+        }
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+    })();
+    // ===== Music Toggle =====
+    (function() {
+        const music = document.getElementById('bgMusic');
+        const btn = document.getElementById('musicToggle');
+        const iconOn = document.getElementById('musicIconOn');
+        const iconOff = document.getElementById('musicIconOff');
+        let isPlaying = false;
+        btn.addEventListener('click', () => {
+            if (isPlaying) {
+                music.pause();
+                iconOn.style.display = 'none'; 
+                iconOff.style.display = 'block';
+            } else {
+                music.play();
+                iconOn.style.display = 'block';
+                iconOff.style.display = 'none';
+            }
+            isPlaying = !isPlaying;
+        });
+    })();
+    </script>
+</body>
+</html>
